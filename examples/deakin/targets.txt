@@ -1,0 +1,6 @@
+8	POST	/StarRezPortalX/{token}/1/1/Home-Home?UrlToken={urltoken}
+8	GET	/StarRezPortalX/{token}/1/1/Home-Home?UrlToken={urltoken}
+5	GET	/StarRezPortalX/Login?returnUrl=/StarRezPortalX/{token}/1/1/Home-Home?UrlToken={urltoken}
+3	GET	/StarRezPortalX/File/GetAllJs?v=10.10.40.8209
+2	GET	/StarRezPortalX/PortalX/GetThemeCss?previewPortalThemeID=9&previewTheme=False&v=10.10.40.8209
+4	GET	/StarRezPortalX/{token}/6/1761/Register-Register_?ReturnUrl=%2FStarRezPortalX%2F{urltoken}%2F1%2F1%2FHome-Home
