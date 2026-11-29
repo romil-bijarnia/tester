@@ -77,8 +77,6 @@ class Backend:
             h["CF-IPCountry"] = "AU"
             h["CF-Ray"] = f"{uuid4().hex[:16]}-MEL"
             h["CF-Visitor"] = '{"scheme":"https"}'
-            if not ARGS.edge:
-                h["CF-Connecting-IP"] = ip
         return h
 
     def open_sessions(self) -> None:

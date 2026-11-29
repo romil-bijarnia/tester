@@ -9,3 +9,6 @@ capacity-result.json
 .venv/
 cookies.txt
 harvest/
+current
+hunt.txt
+real.txt
