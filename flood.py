@@ -244,8 +244,6 @@ def load_targets(path: Path) -> list[tuple[int, str, str]]:
 
 
 async def smoke(b: Backend) -> int:
-    if not b.sessions:
-        return 0
     url = f"https://{ARGS.host}{b.base}"
     try:
         r = await b.sess_keep.get(url, headers=b.headers("GET", False), allow_redirects=False)
