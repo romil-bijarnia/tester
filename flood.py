@@ -278,7 +278,7 @@ async def run() -> int:
     codes = await asyncio.gather(*(smoke(b) for b in backends))
     for b, c in zip(backends, codes):
         print(f"preflight {b.ip}: {c}", flush=True)
-    if not any(200 <= c < 400 for c in codes):
+    if not any(200 <= c < 400 or c == 429 for c in codes):
         print("preflight failed: no backend rendered 200", file=sys.stderr)
         for b in backends:
             await b.close_sessions()

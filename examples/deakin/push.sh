@@ -5,7 +5,10 @@ export H=deakin.starrezhousing.com
 ulimit -n 65535 2>/dev/null
 
 probe() {
-  local l
+  local c l
+  c=$(curl -sk -o /dev/null -m 5 -w '%{http_code}' --resolve "$H:443:$1" \
+    -H "X-Forwarded-For: 49.1.2.3" "https://$H/StarRezPortalX/")
+  [ "$c" = 429 ] && return 0
   l=$(curl -sk -o /dev/null -m 5 -D - --resolve "$H:443:$1" \
     -H "X-Forwarded-For: 49.1.2.3" "https://$H/StarRezPortalX/" \
     | grep -i '^location:' | tr -d "\r")
