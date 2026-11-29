@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 
 H=deakin.starrezhousing.com
 OUT="${OUT:-hunt2.txt}"
-RANGES="${RANGES:-20.41 20.42 20.43 20.44 20.45 20.46 20.47}"
+RANGES="${RANGES:-41 42 43 44 45 46 47}"
 PAR="${PAR:-400}"
 TO="${TO:-3}"
 
@@ -22,5 +22,6 @@ for p in $RANGES; do
         | grep -i "^location:" | tr -d "\r")
       case "$l" in "location: /StarRezPortalX/"*) echo {} >> "'"$OUT"'";; esac
     ' >/dev/null 2>&1
-  echo "   total $(grep -c . "$OUT" 2>/dev/null || echo 0)"
+  t=$(grep -c . "$OUT" 2>/dev/null)
+  echo "   total ${t:-0}"
 done
