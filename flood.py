@@ -217,6 +217,8 @@ async def reporter(backends: list[Backend], t_start: float) -> None:
 
 def load_backends(path: Path) -> list[Backend]:
     out = []
+    if not path.exists():
+        return out
     for line in path.read_text().splitlines():
         line = line.split("#")[0].strip()
         if line:
