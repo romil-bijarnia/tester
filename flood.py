@@ -88,7 +88,7 @@ class Backend:
                 impersonate="chrome",
                 verify=False,
                 timeout=ARGS.timeout,
-                max_clients=64,
+                max_clients=ARGS.per_backend,
                 curl_options=opts))
 
     async def close_sessions(self) -> None:
@@ -264,7 +264,9 @@ async def run() -> int:
     ARGS._elapsed = lambda: 0.0
     table = load_targets(Path(ARGS.targets))
 
-    print(f"start: {len(backends)} backend(s), {len(table)} paths, {ARGS.sessions} sess", flush=True)
+    ARGS.per_backend = max(32, ARGS.conns // max(1, len(backends)))
+    print(f"start: {len(backends)} backend(s), {len(table)} paths, {ARGS.sessions} sess, "
+          f"{ARGS.per_backend} clients/backend", flush=True)
     for b in backends:
         b.build_paths(table)
         b.open_sessions()
