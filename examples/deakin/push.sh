@@ -35,7 +35,7 @@ while :; do
 
   echo "$(date +%T) -> $ip"
   echo "$ip" > current
-  "$HOME/Work/tester/.venv/bin/python3" ../../flood.py --host "$H" -b current -c 4000 -d 1800 -s 100 --ramp 0.5 \
-    --post-ratio 0.35 --token-ttl 900 --timeout 180 --close-ratio 0.6 --no-follow
+  "$HOME/Work/tester/.venv/bin/python3" ../../flood.py --host "$H" -b current -c 5000 -d 1800 -s 100 --ramp 0.5 \
+    --post-ratio 0.35 --token-ttl 900 --timeout 90 --close-ratio 0.6 --no-follow
   sleep 2
 done
