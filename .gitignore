@@ -6,3 +6,6 @@ mode
 .creds
 .cookies.json
 capacity-result.json
+.venv/
+cookies.txt
+harvest/
